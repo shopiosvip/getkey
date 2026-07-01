@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ ProxySonic · Key generator</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4fe;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background-image: radial-gradient(circle at 10% 30%, rgba(99, 102, 241, 0.06) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+    }
+
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-radius: 40px;
+      padding: 2.5rem 2.2rem;
+      box-shadow: 0 30px 60px -20px rgba(0, 20, 60, 0.25),
+                  0 8px 24px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .card-header i {
+      font-size: 2.4rem;
+      color: #4f46e5;
+      background: rgba(79, 70, 229, 0.12);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: 0 4px 8px rgba(79, 70, 229, 0.08);
+    }
+
+    .card-header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #1e1b4b, #312e81);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0;
+    }
+
+    .card-header span {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #6b7280;
+      margin-left: auto;
+      background: rgba(107, 114, 128, 0.08);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .status-panel {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+    }
+
+    .status-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      color: #1f2937;
+    }
+
+    .status-label i {
+      font-size: 1.2rem;
+      color: #4f46e5;
+    }
+
+    .status-badge {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .key-display-area {
+      background: #f8fafc;
+      border-radius: 28px;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.01);
+    }
+
+    .key-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #475569;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.6rem;
+    }
+
+    .key-label i {
+      color: #4f46e5;
+      font-size: 1rem;
+    }
+
+    .key-value {
+      font-family: 'Inter', monospace;
+      font-weight: 600;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+      background: #ffffff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 18px;
+      border: 1px solid #e9edf4;
+      color: #0b0f2b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      word-break: break-all;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .key-value .key-text {
+      opacity: 0.9;
+    }
+
+    .key-value .key-icon {
+      color: #4f46e5;
+      background: rgba(79, 70, 229, 0.06);
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid #e0e7ff;
+    }
+
+    .cta-button {
+      width: 100%;
+      background: #4f46e5;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.2px;
+    }
+
+    .cta-button i {
+      font-size: 1.2rem;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-button:hover {
+      background: #4338ca;
+      transform: scale(1.01);
+      box-shadow: 0 12px 24px -10px #4f46e5b3;
+    }
+
+    .cta-button:active {
+      transform: scale(0.97);
+    }
+
+    .cta-button:disabled {
+      opacity: 0.6;
+      pointer-events: none;
+      filter: grayscale(0.3);
+    }
+
+    .link-sim {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #475569;
+      background: #f1f5f9cc;
+      padding: 0.8rem 1.4rem;
+      border-radius: 60px;
+      border: 1px solid #e2e8f0;
+      backdrop-filter: blur(2px);
+    }
+
+    .link-sim i {
+      color: #4f46e5;
+      font-size: 1rem;
+    }
+
+    .link-sim .fake-link {
+      font-weight: 500;
+      color: #1e293b;
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #d1d9e6;
+      font-family: 'Inter', monospace;
+      font-size: 0.8rem;
+    }
+
+    .link-sim .success-badge {
+      background: #10b981;
+      color: white;
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .footer-meta {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      gap: 1.2rem;
+      border-top: 1px solid #e9edf4;
+      padding-top: 1.2rem;
+    }
+
+    .footer-meta i {
+      color: #64748b;
+      margin-right: 4px;
+    }
+
+    .toast-message {
+      background: #1e293b;
+      color: #f1f5f9;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid #475569;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast-message.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0px);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.8rem 1.2rem; }
+      .key-value { font-size: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+      .status-panel { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-message">
+    <i class="fas fa-check-circle" style="color: #34d399;"></i>
+    <span id="toast-text">✨ Key generated</span>
+  </div>
+
+  <!-- Main card -->
+  <div class="card">
+    <div class="card-header">
+      <i class="fas fa-key"></i>
+      <h1>ProxySonic · Key</h1>
+      <span><i class="fas fa-bolt" style="margin-right: 4px;"></i> v1</span>
+    </div>
+
+    <!-- Status panel -->
+    <div class="status-panel">
+      <div class="status-label">
+        <i class="fas fa-circle" style="color: #10b981; font-size: 0.7rem;"></i>
+        <span>System ready</span>
+      </div>
+      <div class="status-badge">
+        <i class="fas fa-link" style="margin-right: 6px;"></i> link tracking
+      </div>
+    </div>
+
+    <!-- Key display -->
+    <div class="key-display-area">
+      <div class="key-label">
+        <i class="fas fa-fingerprint"></i> 
+        <span>Active API key</span>
+        <span style="margin-left: auto; background: #eef2ff; padding: 0.1rem 0.8rem; border-radius: 40px; font-size: 0.7rem; color: #4f46e5;">auto-generated</span>
+      </div>
+      <div class="key-value" id="keyDisplay">
+        <span class="key-text" id="keyText">••••••••••••</span>
+        <span class="key-icon"><i class="fas fa-shield-alt"></i> live</span>
+      </div>
+    </div>
+
+    <!-- Main CTA: simulate "vượt link thành công" -->
+    <button class="cta-button" id="generateKeyBtn">
+      <i class="fas fa-arrow-right"></i> 
+      <span>Vượt link thành công · tạo key</span>
+      <i class="fas fa-sync-alt" style="font-size: 0.9rem; opacity: 0.7;"></i>
+    </button>
+
+    <!-- Fake link simulation -->
+    <div class="link-sim">
+      <i class="fas fa-globe"></i>
+      <span>Liên kết mẫu:</span>
+      <span class="fake-link">https://proxysonic.lovable.app/ref/abc123</span>
+      <span class="success-badge"><i class="fas fa-check"></i> sẵn sàng</span>
+    </div>
+
+    <div class="footer-meta">
+      <span><i class="far fa-clock"></i> tự động khi vượt link</span>
+      <span><i class="fas fa-code"></i> API · ProxySonic</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // DOM elements
+      const keyTextEl = document.getElementById('keyText');
+      const generateBtn = document.getElementById('generateKeyBtn');
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+
+      // Helper: generate random key (UUID-like + entropy)
+      function generateApiKey() {
+        // Modern format: "ps_" + 24 chars alphanumeric + timestamp encoded
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = 'ps_';
+        for (let i = 0; i < 20; i++) {
+          result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        // Add a short timestamp suffix to make it dynamic
+        const timePart = Date.now().toString(36).slice(-4);
+        result += '_' + timePart;
+        // Add a random segment
+        const extra = Math.random().toString(36).substring(2, 6);
+        result += extra;
+        return result;
+      }
+
+      // Update key in UI with animation
+      function updateKeyDisplay(newKey) {
+        // subtle flash effect
+        keyTextEl.style.transition = 'opacity 0.15s ease';
+        keyTextEl.style.opacity = '0.4';
+        setTimeout(() => {
+          keyTextEl.textContent = newKey;
+          keyTextEl.style.opacity = '1';
+        }, 120);
+      }
+
+      // Show toast message
+      function showToast(message, isSuccess = true) {
+        toastText.textContent = message;
+        toast.className = 'toast-message show';
+        // auto hide after 2.8s
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // Core: generate new key (simulate "vượt link thành công")
+      function handleGenerateKey() {
+        // 1. Generate fresh key
+        const newKey = generateApiKey();
+        
+        // 2. Update UI
+        updateKeyDisplay(newKey);
+        
+        // 3. Show success toast
+        showToast('🔑 Key tự động tạo · vượt link thành công!', true);
+        
+        // 4. (optional) micro-interaction: button pulse
+        generateBtn.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+          generateBtn.style.transform = '';
+        }, 200);
+
+        // 5. Log for debugging (API ready)
+        console.log('[ProxySonic] New key generated:', newKey);
+        console.log('[ProxySonic] API endpoint: https://proxysonic.lovable.app');
+        
+        // 6. You could also dispatch a custom event or call an external API here.
+        // For demo, we just store in localStorage (optional)
+        try {
+          localStorage.setItem('proxysonic_latest_key', newKey);
+        } catch (_) { /* ignore */ }
+      }
+
+      // Attach event listener to the main button
+      generateBtn.addEventListener('click', handleGenerateKey);
+
+      // —— On page load, generate an initial key so the UI is not empty ——
+      // (simulates that a user already "vượt link" once)
+      window.addEventListener('DOMContentLoaded', function() {
+        const initialKey = generateApiKey();
+        keyTextEl.textContent = initialKey;
+        // store it
+        try {
+          localStorage.setItem('proxysonic_latest_key', initialKey);
+        } catch (_) {}
+        // show a gentle welcome toast after a small delay
+        setTimeout(() => {
+          showToast('🚀 Sẵn sàng · nhấn nút để tạo key mới', true);
+        }, 600);
+      });
+
+      // Additional: if user clicks on the fake link or status, we could also trigger,
+      // but we keep the main button as primary. For extra UX, double-click on key area
+      // regenerates (but we keep it simple)
+      document.querySelector('.key-display-area').addEventListener('dblclick', function(e) {
+        handleGenerateKey();
+        showToast('⚡ Double-tap · key mới', true);
+      });
+
+      // Also support "vượt link" via status panel click (just for demo)
+      document.querySelector('.status-panel').addEventListener('click', function(e) {
+        // only if not clicking on badge directly
+        if (!e.target.closest('.status-badge')) {
+          handleGenerateKey();
+          showToast('🔄 Link tracking · tạo key tự động', true);
+        }
+      });
+
+      // Expose function to window for console debugging
+      window.__proxysonic = {
+        generateKey: generateApiKey,
+        refreshKey: handleGenerateKey
+      };
+
+      console.log('%c✨ ProxySonic · key generator ready', 'background:#4f46e5;color:white;padding:4px 12px;border-radius:40px;font-weight:600;');
+      console.log('%c🔑 Click "Vượt link thành công" để tạo key mới', 'color:#4f46e5;');
+    })();
+  </script>
+</body>
+</html>
